@@ -3,6 +3,7 @@ from django.urls import path, include
 from django.contrib.sitemaps.views import sitemap
 from blog.sitemaps import BlogSitemap, CategorySitemap
 from django.conf import settings
+from django.http import HttpResponse
 from django.conf.urls.static import static
 
 sitemaps = {
@@ -16,6 +17,7 @@ urlpatterns = [
     path('blogs/', include('blog.urls')),
     path("__reload__/", include("django_browser_reload.urls")),
 
+    path('lb_check_txt.txt', lambda request: HttpResponse('32dc01246faccb7f5b3cad5016dd5033', content_type='text/plain')),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
 ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
